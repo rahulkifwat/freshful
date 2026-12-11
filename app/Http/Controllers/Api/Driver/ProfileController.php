@@ -243,7 +243,9 @@ public function personalInformation(Request $request): JsonResponse
 
         return response()->json([
             'result' => false,
-            'message' => $e->getMessage(),
+            'message' => config('app.debug')
+                ? $e->getMessage()
+                : 'Something went wrong. Please try again later.',
             'error_file' => config('app.debug') ? $e->getFile() : null,
             'error_line' => config('app.debug') ? $e->getLine() : null,
         ], 500);
